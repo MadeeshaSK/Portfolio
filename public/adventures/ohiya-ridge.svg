@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0b1f2a"/>
+      <stop offset="55%" stop-color="#134e4a"/>
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="ridge1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2f2b"/>
+      <stop offset="100%" stop-color="#064e3b"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sky)"/>
+  <circle cx="880" cy="240" r="88" fill="#fde68a" opacity="0.85"/>
+  <circle cx="880" cy="240" r="140" fill="#fbbf24" opacity="0.18"/>
+  <path d="M0 490 L180 350 L360 440 L580 280 L810 420 L1020 310 L1200 410 L1200 800 L0 800 Z" fill="#0d3b36" opacity="0.75"/>
+  <path d="M0 560 Q320 430 620 530 T1200 490 L1200 800 L0 800 Z" fill="url(#ridge1)"/>
+  <path d="M0 650 Q280 570 590 640 T1200 600 L1200 800 L0 800 Z" fill="#071e1b"/>
+  <path d="M180 680 Q460 610 740 650 T1120 620" stroke="#34d399" stroke-width="5" fill="none" stroke-dasharray="14 10" opacity="0.75"/>
+  <g fill="#10b981" opacity="0.35">
+    <ellipse cx="320" cy="480" rx="220" ry="22"/>
+    <ellipse cx="860" cy="450" rx="260" ry="26"/>
+  </g>
+</svg>

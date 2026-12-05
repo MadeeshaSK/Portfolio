@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800">
+  <defs>
+    <linearGradient id="sigsky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="50%" stop-color="#0f766e"/>
+      <stop offset="100%" stop-color="#fb7185" stop-opacity="0.55"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="800" fill="url(#sigsky)"/>
+  <circle cx="860" cy="310" r="90" fill="#fda4af" opacity="0.8"/>
+  <path d="M370 590 L430 330 L480 300 L690 300 L735 340 L785 590 Z" fill="#1e293b"/>
+  <path d="M0 590 Q320 530 660 590 T1200 570 L1200 800 L0 800 Z" fill="#064e3b"/>
+  <path d="M0 670 Q400 630 820 680 T1200 650 L1200 800 L0 800 Z" fill="#022c22"/>
+</svg>

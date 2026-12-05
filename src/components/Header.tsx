@@ -1,9 +1,13 @@
 'use client'
 
 import { useState, useEffect } from 'react'
-import { Menu, X, Sparkles, Code2 } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
+import { Menu, X, Code2, Compass } from 'lucide-react'
 
 export default function Header() {
+  const pathname = usePathname()
+  const router = useRouter()
   const [isOpen, setIsOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 })
@@ -39,9 +43,13 @@ export default function Header() {
 
   const handleNavClick = (href: string) => {
     setIsOpen(false)
-    const element = document.querySelector(href)
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' })
+    if (pathname === '/') {
+      const element = document.querySelector(href)
+      if (element) {
+        element.scrollIntoView({ behavior: 'smooth' })
+      }
+    } else {
+      router.push(`/${href}`)
     }
   }
 
@@ -54,7 +62,7 @@ export default function Header() {
       }`}
     >
       {/* Background effects */}
-      <div className="absolute inset-0 overflow-hidden">
+      <div className="absolute inset-0 overflow-hidden pointer-events-none">
         {/* Animated gradient line */}
         <div className={`absolute bottom-0 left-0 h-px bg-gradient-to-r from-primary-400 via-secondary-400 to-accent-400 transition-all duration-1000 ${
           scrolled ? 'w-full opacity-100' : 'w-0 opacity-0'
@@ -79,12 +87,12 @@ export default function Header() {
         }}
       />
 
-      <nav className="container-custom">
+      <nav className="container-custom relative z-10">
         <div className="flex items-center justify-between h-16">
           {/* Enhanced Logo */}
           <div className="flex items-center">
             <a
-              href="#home"
+              href={pathname === '/' ? '#home' : '/#home'}
               onClick={(e) => {
                 e.preventDefault()
                 handleNavClick('#home')
@@ -111,11 +119,11 @@ export default function Header() {
           </div>
 
           {/* Enhanced Desktop Navigation */}
-          <div className="hidden md:flex items-center space-x-8">
+          <div className="hidden md:flex items-center space-x-7">
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={pathname === '/' ? item.href : `/${item.href}`}
                 onClick={(e) => {
                   e.preventDefault()
                   handleNavClick(item.href)
@@ -129,6 +137,20 @@ export default function Header() {
                 <div className="absolute inset-0 bg-primary-400/0 group-hover:bg-primary-400/10 rounded-lg blur transition-all duration-300" />
               </a>
             ))}
+
+            <span className="h-4 w-px bg-gray-700/70" aria-hidden="true" />
+
+            <Link
+              href="/adventures"
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-sm font-medium border transition-all duration-300 ${
+                pathname === '/adventures'
+                  ? 'bg-primary-500/20 text-primary-300 border-primary-400/50 shadow-sm shadow-primary-500/20'
+                  : 'bg-dark-800/40 text-gray-300 border-primary-500/25 hover:text-primary-300 hover:border-primary-400/50 hover:bg-primary-500/10'
+              }`}
+            >
+              <Compass className="w-3.5 h-3.5 text-primary-400" />
+              <span>Adventures</span>
+            </Link>
           </div>
 
           {/* Enhanced Mobile Menu Button */}
@@ -153,7 +175,7 @@ export default function Header() {
 
         {/* Enhanced Mobile Navigation */}
         <div className={`md:hidden transition-all duration-500 overflow-hidden ${
-          isOpen ? 'max-h-[450px] opacity-100' : 'max-h-0 opacity-0'
+          isOpen ? 'max-h-[500px] opacity-100' : 'max-h-0 opacity-0'
         }`}>
           <div className="py-4 space-y-2 bg-dark-900/90 backdrop-blur-xl rounded-lg border border-primary-500/20 mt-4 mx-4 relative">
             {/* Background effects */}
@@ -162,7 +184,7 @@ export default function Header() {
             {navItems.map((item) => (
               <a
                 key={item.href}
-                href={item.href}
+                href={pathname === '/' ? item.href : `/${item.href}`}
                 onClick={(e) => {
                   e.preventDefault()
                   handleNavClick(item.href)
@@ -173,6 +195,21 @@ export default function Header() {
                 <div className="absolute inset-0 bg-gradient-to-r from-primary-500/0 to-secondary-500/0 group-hover:from-primary-500/10 group-hover:to-secondary-500/10 rounded-lg transition-all duration-300" />
               </a>
             ))}
+
+            <div className="px-4 pt-2 border-t border-gray-800/80 relative z-10">
+              <Link
+                href="/adventures"
+                onClick={() => setIsOpen(false)}
+                className={`flex items-center gap-2 px-3 py-2 rounded-lg text-sm font-medium transition-all duration-300 ${
+                  pathname === '/adventures'
+                    ? 'bg-primary-500/20 text-primary-300 border border-primary-500/30'
+                    : 'text-primary-300 hover:bg-primary-500/10'
+                }`}
+              >
+                <Compass className="w-4 h-4 text-primary-400" />
+                <span>Adventures &amp; Travel Journal</span>
+              </Link>
+            </div>
             
             {/* Floating particles in mobile menu */}
             <div className="absolute top-2 right-2 w-1 h-1 bg-primary-400/30 rounded-full animate-pulse" />

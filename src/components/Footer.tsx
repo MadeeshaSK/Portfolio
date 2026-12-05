@@ -2,9 +2,13 @@
 
 import { useInView } from 'react-intersection-observer'
 import { useState, useEffect } from 'react'
-import { Heart, ArrowUp, Sparkles, Code2, Star } from 'lucide-react'
+import Link from 'next/link'
+import { usePathname, useRouter } from 'next/navigation'
+import { Heart, ArrowUp, Sparkles, Code2, Star, Compass } from 'lucide-react'
 
 export default function Footer() {
+  const pathname = usePathname()
+  const router = useRouter()
   const { ref, inView } = useInView({
     threshold: 0.1,
     triggerOnce: true,
@@ -104,12 +108,17 @@ export default function Footer() {
               {['Home', 'Experience', 'Recommendations', 'About', 'Skills', 'Projects', 'Contact'].map((item, index) => (
                 <li key={item} className="animate-fade-in-up" style={{ animationDelay: `${300 + index * 100}ms` }}>
                   <a
-                    href={`#${item.toLowerCase()}`}
+                    href={pathname === '/' ? `#${item.toLowerCase()}` : `/#${item.toLowerCase()}`}
                     onClick={(e) => {
                       e.preventDefault()
-                      const element = document.querySelector(`#${item.toLowerCase()}`)
-                      if (element) {
-                        element.scrollIntoView({ behavior: 'smooth' })
+                      const hash = `#${item.toLowerCase()}`
+                      if (pathname === '/') {
+                        const element = document.querySelector(hash)
+                        if (element) {
+                          element.scrollIntoView({ behavior: 'smooth' })
+                        }
+                      } else {
+                        router.push(`/${hash}`)
                       }
                     }}
                     className="text-text-muted hover:text-secondary-400 transition-all duration-300 hover:translate-x-2 flex items-center gap-2 group"
@@ -120,6 +129,16 @@ export default function Footer() {
                   </a>
                 </li>
               ))}
+              <li className="animate-fade-in-up pt-1" style={{ animationDelay: '1000ms' }}>
+                <Link
+                  href="/adventures"
+                  className="text-primary-400 hover:text-primary-300 transition-all duration-300 hover:translate-x-2 flex items-center gap-2 group font-medium"
+                >
+                  <Compass className="w-3.5 h-3.5 text-primary-400" />
+                  Adventures
+                  <div className="w-0 h-px bg-primary-400 group-hover:w-4 transition-all duration-300" />
+                </Link>
+              </li>
             </ul>
           </div>
 
